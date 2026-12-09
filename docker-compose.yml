@@ -1,0 +1,24 @@
+services:
+  # Servicio 1: Base de datos
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_PASSWORD: miPassword123
+      POSTGRES_DB: taskflow
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  # Servicio 2: Nuestra aplicación Next.js
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      DATABASE_URL: postgres://postgres:miPassword123@db:5432/taskflow
+    depends_on:
+      - db
+
+volumes:
+  pgdata:
